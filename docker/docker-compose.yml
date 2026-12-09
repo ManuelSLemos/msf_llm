@@ -1,0 +1,20 @@
+# Laboratorio DKS - Desarrollo de modulos de Metasploit
+# Uso:
+#   docker compose build          # (hazlo ANTES de clase: descarga Kali + Metasploit)
+#   docker compose up -d
+#   docker compose exec lab bash  # abre una shell en el laboratorio
+services:
+  lab:
+    build:
+      context: ..                 # el contexto es la raiz del laboratorio
+      dockerfile: docker/Dockerfile
+    container_name: lab-dks-msf
+    tty: true
+    stdin_open: true
+    ports:
+      - "127.0.0.1:9999:9999"               # servicio vulnerable (BOF) accesible desde el host
+      - "127.0.0.1:5000:5000"               # chatbot vulnerable (LLM) accesible desde el host
+    cap_add:
+      - SYS_PTRACE                # necesario para depurar con gdb dentro del contenedor
+    security_opt:
+      - seccomp:unconfined
